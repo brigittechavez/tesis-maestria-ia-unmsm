@@ -1,0 +1,1 @@
+1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene

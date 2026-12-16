@@ -1,0 +1,21 @@
+momento,fuente,fluidos,n,mismo_inchikey,mismo_esqueleto
+antes (tuberia sin exclusion),CoolProp,refrigeracion,34,34,34
+antes (tuberia sin exclusion),CoolProp,union,45,45,45
+antes (tuberia sin exclusion),rho_cp_w,refrigeracion,34,1,2
+antes (tuberia sin exclusion),rho_cp_w,union,45,1,2
+antes (tuberia sin exclusion),psat,refrigeracion,34,33,34
+antes (tuberia sin exclusion),psat,union,45,44,45
+antes (tuberia sin exclusion),Tb_Yaws,refrigeracion,34,27,27
+antes (tuberia sin exclusion),Tb_Yaws,union,45,36,36
+antes (tuberia sin exclusion),pool_GNN,refrigeracion,34,27,27
+antes (tuberia sin exclusion),pool_GNN,union,45,36,36
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",CoolProp,refrigeracion,34,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",CoolProp,union,45,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",rho_cp_w,refrigeracion,34,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",rho_cp_w,union,45,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",psat,refrigeracion,34,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",psat,union,45,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",Tb_Yaws,refrigeracion,34,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",Tb_Yaws,union,45,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",pool_GNN,refrigeracion,34,0,0
+"despues (FAM=casos, 14 caracteres, CP_EXCL)",pool_GNN,union,45,0,0

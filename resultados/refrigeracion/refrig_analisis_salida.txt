@@ -1,0 +1,41 @@
+                    metrica  T_evap_C  fluidos  grupos  modelo_ens   spt  gana_pct   dif  ic_lo  ic_hi  p_holm  biserial    por_semilla           dif_sem  cob_ref  cob_modelo  cob_spt lectura
+                    COP (%)     -10.0       33      32       3.571 0.499    18.750 3.080  2.228  3.705   0.000     0.769 4.80;2.73;3.57 +4.23;+2.16;+3.00       34          33       34  pierde
+                    COP (%)       5.0       33      32       2.544 0.485    18.750 2.169  1.471  2.656   0.003     0.640 3.52;1.98;2.50 +3.02;+1.48;+2.00       34          33       34  pierde
+  Capacidad volumétrica (%)     -10.0       33      32       6.969 1.554    12.500 5.246  3.594  6.876   0.000     0.936 7.67;4.55;6.48 +6.23;+3.11;+5.04       34          33       34  pierde
+  Capacidad volumétrica (%)       5.0       33      32       7.497 1.535     3.125 5.229  3.953  6.390   0.000     0.992 8.10;5.43;8.48 +6.36;+3.70;+6.74       34          33       34  pierde
+ Presión de evaporación (%)     -10.0       33      32       2.442 1.131    40.625 0.229 -0.090  0.985   0.021     0.466 1.67;1.75;2.66 +0.58;+0.66;+1.57       34          33       34  pierde
+ Presión de evaporación (%)       5.0       33      32       1.997 1.175    28.125 0.416  0.073  0.956   0.008     0.572 2.22;2.20;2.71 +1.01;+0.99;+1.50       34          33       34  pierde
+Presión de condensación (%)       NaN       33      32       6.145 2.454    21.875 1.934  0.805  3.792   0.000     0.845 5.61;3.99;6.66 +3.09;+1.47;+4.14       34          33       34  pierde
+ T_evap_C   metrica  conjunto  fluidos mejor_ref                  top3_ref mejor_ens  acierta_ens  tau_ens  top3_ens mejor_spt  acierta_spt  tau_spt  top3_spt mejor_m0  acierta_m0   tau_m0  top3_m0 mejor_m1  acierta_m1   tau_m1  top3_m1 mejor_m2  acierta_m2   tau_m2  top3_m2
+    -10.0       COP     todos       33  R1130(E) R1130(E), R40, R1233zd(E)  R1130(E)         True 0.856061         2  R1130(E)         True 0.856061         2 R1130(E)        True 0.844697        2 R1130(E)        True 0.856061        3 R1130(E)        True 0.814394        2
+    -10.0       COP 7 pedidos        7     R152A   R152A, IsoButane, R134a     R152A         True 0.714286         2     R152A         True 0.714286         2    R152A        True 0.619048        2    R152A        True 0.904762        3    R152A        True 0.619048        2
+    -10.0 VCC_kJ_m3     todos       33       R32     R32, R1123, Propylene       R32         True 0.958333         3       R32         True 0.973485         3      R32        True 0.962121        3      R32        True 0.958333        3      R32        True 0.950758        3
+    -10.0 VCC_kJ_m3 7 pedidos        7       R32     R32, n-Propane, R134a       R32         True 0.904762         2       R32         True 0.904762         2      R32        True 0.904762        2      R32        True 0.904762        2      R32        True 0.904762        2
+      5.0       COP     todos       33  R1130(E) R1130(E), R40, R1233zd(E)  R1130(E)         True 0.840909         2  R1130(E)         True 0.882576         3 R1130(E)        True 0.818182        1 R1130(E)        True 0.878788        3 R1130(E)        True 0.776515        2
+      5.0       COP 7 pedidos        7     R152A   R152A, IsoButane, R134a     R152A         True 0.809524         3     R152A         True 0.904762         3    R152A        True 0.714286        2    R152A        True 0.809524        3    R152A        True 0.619048        2
+      5.0 VCC_kJ_m3     todos       33       R32         R32, R1123, R143a       R32         True 0.935606         2       R32         True 0.962121         3      R32        True 0.935606        2      R32        True 0.935606        2      R32        True 0.928030        2
+      5.0 VCC_kJ_m3 7 pedidos        7       R32     R32, n-Propane, R134a       R32         True 0.904762         2       R32         True 1.000000         3      R32        True 0.904762        2      R32        True 0.904762        2      R32        True 0.904762        2
+      prop   T_C  fluidos  modelo_ens   spt  cob_modelo  cob_spt
+       cpL -10.0       34        6.84  3.26        34.0     34.0
+       cpL   5.0       34        6.49  2.67        34.0     34.0
+       cpL  40.0       33        5.46  2.58        33.0     34.0
+       cpV -10.0       34        2.52  4.07        34.0     34.0
+       cpV   5.0       34        2.22  5.60        34.0     34.0
+       cpV  40.0       33        2.79 11.18        33.0     34.0
+     dhvap -10.0       34        6.22  1.40        34.0     34.0
+     dhvap   5.0       34        7.85  1.32        34.0     34.0
+     dhvap  40.0       33       11.58  2.55        33.0     34.0
+      psat -10.0       34        2.43  1.09        34.0     34.0
+      psat   5.0       34        1.95  1.21        34.0     34.0
+      psat  40.0       33        6.15  2.45        33.0     34.0
+      rhoL -10.0       34        1.68  1.00        34.0     34.0
+      rhoL   5.0       34        2.02  1.06        34.0     34.0
+      rhoL  40.0       33        2.44  1.62        33.0     34.0
+      rhoV -10.0       34        5.45  2.18        34.0     34.0
+      rhoV   5.0       34        6.42  2.67        34.0     34.0
+      rhoV  40.0       33        6.76  5.71        33.0     34.0
+        wV -10.0       34        2.63  0.56        34.0     34.0
+        wV   5.0       34        3.10  0.77        34.0     34.0
+        wV  40.0       33        3.80  1.37        33.0     34.0
+T_desc (K) -10.0       33        2.21  0.98         NaN      NaN
+T_desc (K)   5.0       33        1.82  0.77         NaN      NaN

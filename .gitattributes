@@ -1,0 +1,2 @@
+# Conservar los bytes exactos (los hashes SHA-256 de docs/SHA256SUMS.txt dependen de ellos)
+* -text

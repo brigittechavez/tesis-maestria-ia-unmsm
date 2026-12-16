@@ -1,0 +1,5439 @@
+[
+ {
+  "id": "f6_HC_alifaticos_realft",
+  "prio": 0,
+  "hilos": 5,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_alifaticos"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "20"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_HC_alifaticos_s0",
+  "prio": 1,
+  "hilos": 5,
+  "deps": [
+   "f6_HC_alifaticos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_alifaticos",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "20",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "20"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "20"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_HC_alifaticos_s1",
+  "prio": 2,
+  "hilos": 5,
+  "deps": [
+   "f6_HC_alifaticos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_alifaticos",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f20.pt', 'realft_net_f21.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "21",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "21"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "21"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_HC_alifaticos_s2",
+  "prio": 7,
+  "hilos": 5,
+  "deps": [
+   "f6_HC_alifaticos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_alifaticos",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f20.pt', 'realft_net_f22.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "22",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "22"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "22"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_halogenados_realft",
+  "prio": 3,
+  "hilos": 5,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "23"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_halogenados_s0",
+  "prio": 4,
+  "hilos": 5,
+  "deps": [
+   "f6_halogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "23",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "23"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "23"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_halogenados_s1",
+  "prio": 5,
+  "hilos": 5,
+  "deps": [
+   "f6_halogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f23.pt', 'realft_net_f24.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "24",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "24"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "24"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_halogenados_s2",
+  "prio": 6,
+  "hilos": 5,
+  "deps": [
+   "f6_halogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f23.pt', 'realft_net_f25.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "25",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "25"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "25"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_HC_aromaticos_realft",
+  "prio": 20,
+  "hilos": 5,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_aromaticos"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "26"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_HC_aromaticos_s0",
+  "prio": 21,
+  "hilos": 5,
+  "deps": [
+   "f6_HC_aromaticos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_aromaticos",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "26",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "26"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "26"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_HC_aromaticos_s1",
+  "prio": 22,
+  "hilos": 5,
+  "deps": [
+   "f6_HC_aromaticos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_aromaticos",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f26.pt', 'realft_net_f27.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "27",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "27"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "27"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_HC_aromaticos_s2",
+  "prio": 23,
+  "hilos": 5,
+  "deps": [
+   "f6_HC_aromaticos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_aromaticos",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f26.pt', 'realft_net_f28.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "28",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "28"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "28"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_nitrogenados_realft",
+  "prio": 30,
+  "hilos": 5,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "nitrogenados"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "29"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_nitrogenados_s0",
+  "prio": 31,
+  "hilos": 5,
+  "deps": [
+   "f6_nitrogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "nitrogenados",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "29",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "29"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "29"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_nitrogenados_s1",
+  "prio": 32,
+  "hilos": 5,
+  "deps": [
+   "f6_nitrogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "nitrogenados",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f29.pt', 'realft_net_f30.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "30",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "30"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "30"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_nitrogenados_s2",
+  "prio": 33,
+  "hilos": 5,
+  "deps": [
+   "f6_nitrogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "nitrogenados",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f29.pt', 'realft_net_f31.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "31",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "31"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "31"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_esteres_realft",
+  "prio": 0.5,
+  "hilos": 4,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "esteres"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "32"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_esteres_s0",
+  "prio": 41,
+  "hilos": 5,
+  "deps": [
+   "f6_esteres_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "esteres",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "32",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "32"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "32"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_esteres_s1",
+  "prio": 42,
+  "hilos": 5,
+  "deps": [
+   "f6_esteres_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "esteres",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f32.pt', 'realft_net_f33.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "33",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "33"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "33"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_esteres_s2",
+  "prio": 43,
+  "hilos": 5,
+  "deps": [
+   "f6_esteres_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "esteres",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f32.pt', 'realft_net_f34.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "34",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "34"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "34"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_alcoholes_realft",
+  "prio": 0.51,
+  "hilos": 4,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "35"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_alcoholes_s0",
+  "prio": 51,
+  "hilos": 5,
+  "deps": [
+   "f6_alcoholes_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "35",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "35"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "35"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_alcoholes_s1",
+  "prio": 52,
+  "hilos": 5,
+  "deps": [
+   "f6_alcoholes_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f35.pt', 'realft_net_f36.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "36",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "36"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "36"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_alcoholes_s2",
+  "prio": 53,
+  "hilos": 5,
+  "deps": [
+   "f6_alcoholes_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f35.pt', 'realft_net_f37.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "37",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "37"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "37"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_cetonas_aldehidos_realft",
+  "prio": 0.52,
+  "hilos": 4,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "cetonas_aldehidos"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "38"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_cetonas_aldehidos_s0",
+  "prio": 61,
+  "hilos": 5,
+  "deps": [
+   "f6_cetonas_aldehidos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "cetonas_aldehidos",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "38",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "38"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "38"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_cetonas_aldehidos_s1",
+  "prio": 62,
+  "hilos": 5,
+  "deps": [
+   "f6_cetonas_aldehidos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "cetonas_aldehidos",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f38.pt', 'realft_net_f39.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "39",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "39"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "39"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_cetonas_aldehidos_s2",
+  "prio": 63,
+  "hilos": 5,
+  "deps": [
+   "f6_cetonas_aldehidos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "cetonas_aldehidos",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f38.pt', 'realft_net_f40.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "40",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "40"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "40"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_eteres_realft",
+  "prio": 0.53,
+  "hilos": 4,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "41"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_eteres_s0",
+  "prio": 71,
+  "hilos": 5,
+  "deps": [
+   "f6_eteres_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "41",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "41"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "41"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_eteres_s1",
+  "prio": 72,
+  "hilos": 5,
+  "deps": [
+   "f6_eteres_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f41.pt', 'realft_net_f42.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "42",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "42"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "42"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f6_eteres_s2",
+  "prio": 73,
+  "hilos": 5,
+  "deps": [
+   "f6_eteres_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f41.pt', 'realft_net_f43.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "43",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "43"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "43"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "f1b_etapa5_f0",
+  "prio": 2.0,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "0"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "0"
+   ]
+  ]
+ },
+ {
+  "id": "f1b_etapa5_f1",
+  "prio": 1.0,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "1"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "1"
+   ]
+  ]
+ },
+ {
+  "id": "f1b_etapa5_f2",
+  "prio": 1.01,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "2"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "2"
+   ]
+  ]
+ },
+ {
+  "id": "f1b_etapa5_f3",
+  "prio": 1.02,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "3"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "3"
+   ]
+  ]
+ },
+ {
+  "id": "f1b_etapa5_f4",
+  "prio": 1.03,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "4"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "4"
+   ]
+  ]
+ },
+ {
+  "id": "prueba_orc_modelo",
+  "prio": -1,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0,
+   "ORC_PRUEBA": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "orc_modelo.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_realft_p0",
+  "prio": 0.54,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "60"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p0_s0",
+  "prio": 81,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 0,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "60",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "60"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "60"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_realft_p1",
+  "prio": 0.55,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "61"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p1_s0",
+  "prio": 81,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 1,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "61",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "61"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "61"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_realft_p2",
+  "prio": 0.56,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "62"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p2_s0",
+  "prio": 81,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 2,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "62",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "62"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "62"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_realft_p3",
+  "prio": 0.5700000000000001,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 3
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "63"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p3_s0",
+  "prio": 81,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p3"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 3,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "63",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "63"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "63"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_realft_p4",
+  "prio": 0.58,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 4
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "64"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p4_s0",
+  "prio": 81,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p4"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 4,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "64",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "64"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "64"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p0_s1",
+  "prio": 82,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 0,
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f60.pt', 'realft_net_f65.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "65",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "65"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "65"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p0_s2",
+  "prio": 82,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 0,
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f60.pt', 'realft_net_f66.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "66",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "66"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "66"
+   ]
+  ]
+ },
+ {
+  "id": "casos_preentreno",
+  "prio": 0.1,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "env": {
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0_OUT": "realtest_net_casos.pt"
+  },
+  "pasos": [
+   [
+    "python",
+    "realtest_orc.py"
+   ]
+  ]
+ },
+ {
+  "id": "casos_realft",
+  "prio": 0.2,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_preentreno"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "50"
+   ]
+  ]
+ },
+ {
+  "id": "casos_s0",
+  "prio": 0.3,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "50",
+    "3000"
+   ],
+   [
+    "python",
+    "refrig_modelo.py",
+    "50"
+   ]
+  ]
+ },
+ {
+  "id": "casos_s1",
+  "prio": 0.31,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f50.pt', 'realft_net_f51.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "51",
+    "3000"
+   ],
+   [
+    "python",
+    "refrig_modelo.py",
+    "51"
+   ]
+  ]
+ },
+ {
+  "id": "casos_s2",
+  "prio": 0.32,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f50.pt', 'realft_net_f52.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "52",
+    "3000"
+   ],
+   [
+    "python",
+    "refrig_modelo.py",
+    "52"
+   ]
+  ]
+ },
+ {
+  "id": "prueba_orc_modelo2",
+  "prio": 2.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0,
+   "ORC_PRUEBA": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "orc_modelo.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "fase2_raices",
+  "prio": 1.1,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "fase2_raices.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "fase2_raices_s1",
+  "prio": 1.11,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "fase2_raices.py",
+    "10"
+   ]
+  ]
+ },
+ {
+  "id": "fase2_raices_s2",
+  "prio": 1.12,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "fase2_raices.py",
+    "11"
+   ]
+  ]
+ },
+ {
+  "id": "fase3_prueba_f0",
+  "prio": 9,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_modos.py",
+    "0"
+   ],
+   [
+    "python",
+    "spt_modos.py",
+    "0"
+   ]
+  ]
+ },
+ {
+  "id": "prueba_refrig_modelo",
+  "prio": 2.6,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0,
+   "ORC_PRUEBA": 1,
+   "ORC_FLUIDOS": "R134a,R32,RC318"
+  },
+  "pasos": [
+   [
+    "python",
+    "refrig_modelo.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_terp_f9",
+  "prio": 2.3,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "9"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_terp_f10",
+  "prio": 2.3099999999999996,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "10"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "10"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_terp_f11",
+  "prio": 2.32,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "11"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "11"
+   ]
+  ]
+ },
+ {
+  "id": "debug_orc_sat",
+  "prio": 2.55,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "orc_debug_sat.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_etapa5_f0",
+  "prio": 2.7,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('etapa5_antes_raiz',exist_ok=True); [shutil.copy2(x,'etapa5_antes_raiz/') for x in ('calib_tb_psat_f0.csv.gz','calib_tb_rcw_f0.csv.gz','spt_tb_0.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "0"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "0"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_etapa5_f1",
+  "prio": 2.71,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('etapa5_antes_raiz',exist_ok=True); [shutil.copy2(x,'etapa5_antes_raiz/') for x in ('calib_tb_psat_f1.csv.gz','calib_tb_rcw_f1.csv.gz','spt_tb_1.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "1"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "1"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_etapa5_f2",
+  "prio": 2.72,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('etapa5_antes_raiz',exist_ok=True); [shutil.copy2(x,'etapa5_antes_raiz/') for x in ('calib_tb_psat_f2.csv.gz','calib_tb_rcw_f2.csv.gz','spt_tb_2.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "2"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "2"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_etapa5_f3",
+  "prio": 2.73,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('etapa5_antes_raiz',exist_ok=True); [shutil.copy2(x,'etapa5_antes_raiz/') for x in ('calib_tb_psat_f3.csv.gz','calib_tb_rcw_f3.csv.gz','spt_tb_3.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "3"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "3"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_etapa5_f4",
+  "prio": 2.74,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('etapa5_antes_raiz',exist_ok=True); [shutil.copy2(x,'etapa5_antes_raiz/') for x in ('calib_tb_psat_f4.csv.gz','calib_tb_rcw_f4.csv.gz','spt_tb_4.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "4"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "4"
+   ]
+  ]
+ },
+ {
+  "id": "prueba_orc_modelo3",
+  "prio": 2.56,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0,
+   "ORC_PRUEBA": 1,
+   "ORC_FLUIDOS": "R245fa,IsoButane,Toluene,n-Pentane,R1234ze(E)"
+  },
+  "pasos": [
+   [
+    "python",
+    "orc_modelo.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "prueba_refrig_modelo2",
+  "prio": 2.57,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "env": {
+   "FAM": "terpenos",
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "SEED": 0,
+   "ORC_PRUEBA": 1,
+   "ORC_FLUIDOS": "R134a,R32,RC318,R1130(E),R125"
+  },
+  "pasos": [
+   [
+    "python",
+    "refrig_modelo.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_HC_alifaticos_s0",
+  "prio": 1.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_HC_alifaticos_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_alifaticos",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f20.csv.gz','calib_tb_rcw_f20.csv.gz','spt_tb_20.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "20"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "20"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_HC_alifaticos_s1",
+  "prio": 2.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_HC_alifaticos_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_alifaticos",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f21.csv.gz','calib_tb_rcw_f21.csv.gz','spt_tb_21.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "21"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "21"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_HC_alifaticos_s2",
+  "prio": 7.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_HC_alifaticos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_alifaticos",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f22.csv.gz','calib_tb_rcw_f22.csv.gz','spt_tb_22.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "22"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "22"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_halogenados_s0",
+  "prio": 4.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_halogenados_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f23.csv.gz','calib_tb_rcw_f23.csv.gz','spt_tb_23.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "23"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "23"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_halogenados_s1",
+  "prio": 5.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_halogenados_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f24.csv.gz','calib_tb_rcw_f24.csv.gz','spt_tb_24.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "24"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "24"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_halogenados_s2",
+  "prio": 6.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_halogenados_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f25.csv.gz','calib_tb_rcw_f25.csv.gz','spt_tb_25.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "25"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "25"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_HC_aromaticos_s0",
+  "prio": 21.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_HC_aromaticos_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_aromaticos",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f26.csv.gz','calib_tb_rcw_f26.csv.gz','spt_tb_26.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "26"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "26"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_HC_aromaticos_s1",
+  "prio": 22.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_HC_aromaticos_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_aromaticos",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f27.csv.gz','calib_tb_rcw_f27.csv.gz','spt_tb_27.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "27"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "27"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_HC_aromaticos_s2",
+  "prio": 23.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_HC_aromaticos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "HC_aromaticos",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f28.csv.gz','calib_tb_rcw_f28.csv.gz','spt_tb_28.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "28"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "28"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_nitrogenados_s0",
+  "prio": 31.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_nitrogenados_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "nitrogenados",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f29.csv.gz','calib_tb_rcw_f29.csv.gz','spt_tb_29.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "29"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "29"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_nitrogenados_s1",
+  "prio": 32.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_nitrogenados_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "nitrogenados",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f30.csv.gz','calib_tb_rcw_f30.csv.gz','spt_tb_30.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "30"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "30"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_nitrogenados_s2",
+  "prio": 33.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_nitrogenados_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "nitrogenados",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f31.csv.gz','calib_tb_rcw_f31.csv.gz','spt_tb_31.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "31"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "31"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_esteres_s0",
+  "prio": 41.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_esteres_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "esteres",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f32.csv.gz','calib_tb_rcw_f32.csv.gz','spt_tb_32.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "32"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "32"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_esteres_s1",
+  "prio": 42.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_esteres_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "esteres",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f33.csv.gz','calib_tb_rcw_f33.csv.gz','spt_tb_33.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "33"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "33"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_esteres_s2",
+  "prio": 43.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_esteres_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "esteres",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f34.csv.gz','calib_tb_rcw_f34.csv.gz','spt_tb_34.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "34"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "34"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_alcoholes_s0",
+  "prio": 51.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_alcoholes_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f35.csv.gz','calib_tb_rcw_f35.csv.gz','spt_tb_35.csv.gz')]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "35"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "35"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_alcoholes_s1",
+  "prio": 52.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_alcoholes_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f36.csv.gz','calib_tb_rcw_f36.csv.gz','spt_tb_36.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "36"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "36"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_alcoholes_s2",
+  "prio": 53.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_alcoholes_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f37.csv.gz','calib_tb_rcw_f37.csv.gz','spt_tb_37.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "37"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "37"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_cetonas_aldehidos_s0",
+  "prio": 61.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_cetonas_aldehidos_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "cetonas_aldehidos",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f38.csv.gz','calib_tb_rcw_f38.csv.gz','spt_tb_38.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "38"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "38"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_cetonas_aldehidos_s1",
+  "prio": 62.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_cetonas_aldehidos_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "cetonas_aldehidos",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f39.csv.gz','calib_tb_rcw_f39.csv.gz','spt_tb_39.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "39"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "39"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_cetonas_aldehidos_s2",
+  "prio": 63.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_cetonas_aldehidos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "cetonas_aldehidos",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f40.csv.gz','calib_tb_rcw_f40.csv.gz','spt_tb_40.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "40"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "40"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_eteres_s0",
+  "prio": 71.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_eteres_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f41.csv.gz','calib_tb_rcw_f41.csv.gz','spt_tb_41.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "41"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "41"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_eteres_s1",
+  "prio": 72.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_eteres_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f42.csv.gz','calib_tb_rcw_f42.csv.gz','spt_tb_42.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "42"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "42"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_f6_eteres_s2",
+  "prio": 73.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_eteres_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f43.csv.gz','calib_tb_rcw_f43.csv.gz','spt_tb_43.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "43"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "43"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_e5g_p0_s0",
+  "prio": 81.05,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_p0_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 0,
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('e5g_regla_vieja',exist_ok=True); [shutil.copy2(x,'e5g_regla_vieja/') for x in ('calib_tb_psat_f60.csv.gz','calib_tb_rcw_f60.csv.gz','spt_tb_60.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "60"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "60"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_e5g_p1_s0",
+  "prio": 81.05,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_p1_s0b"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 1,
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('e5g_regla_vieja',exist_ok=True); [shutil.copy2(x,'e5g_regla_vieja/') for x in ('calib_tb_psat_f61.csv.gz','calib_tb_rcw_f61.csv.gz','spt_tb_61.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "61"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "61"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_e5g_p2_s0",
+  "prio": 81.05,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_p2_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 2,
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('e5g_regla_vieja',exist_ok=True); [shutil.copy2(x,'e5g_regla_vieja/') for x in ('calib_tb_psat_f62.csv.gz','calib_tb_rcw_f62.csv.gz','spt_tb_62.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "62"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "62"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_e5g_p3_s0",
+  "prio": 81.05,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_p3_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 3,
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('e5g_regla_vieja',exist_ok=True); [shutil.copy2(x,'e5g_regla_vieja/') for x in ('calib_tb_psat_f63.csv.gz','calib_tb_rcw_f63.csv.gz','spt_tb_63.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "63"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "63"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_e5g_p4_s0",
+  "prio": 81.05,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_p4_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 4,
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('e5g_regla_vieja',exist_ok=True); [shutil.copy2(x,'e5g_regla_vieja/') for x in ('calib_tb_psat_f64.csv.gz','calib_tb_rcw_f64.csv.gz','spt_tb_64.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "64"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "64"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_e5g_p0_s1",
+  "prio": 82.05,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_p0_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 0,
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('e5g_regla_vieja',exist_ok=True); [shutil.copy2(x,'e5g_regla_vieja/') for x in ('calib_tb_psat_f65.csv.gz','calib_tb_rcw_f65.csv.gz','spt_tb_65.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "65"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "65"
+   ]
+  ]
+ },
+ {
+  "id": "raiz_e5g_p0_s2",
+  "prio": 82.05,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_p0_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 0,
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('e5g_regla_vieja',exist_ok=True); [shutil.copy2(x,'e5g_regla_vieja/') for x in ('calib_tb_psat_f66.csv.gz','calib_tb_rcw_f66.csv.gz','spt_tb_66.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "66"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "66"
+   ]
+  ]
+ },
+ {
+  "id": "f4_terp_s3",
+  "prio": 110,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 3
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f9.pt', 'realft_net_f12.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "12",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "f4_modos_s3",
+  "prio": 110.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f4_terp_s3"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 3,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_modos.py",
+    "12"
+   ],
+   [
+    "python",
+    "spt_modos.py",
+    "12"
+   ]
+  ]
+ },
+ {
+  "id": "f4_terp_s4",
+  "prio": 111,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 4
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f9.pt', 'realft_net_f13.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "13",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "f4_modos_s4",
+  "prio": 111.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f4_terp_s4"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 4,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_modos.py",
+    "13"
+   ],
+   [
+    "python",
+    "spt_modos.py",
+    "13"
+   ]
+  ]
+ },
+ {
+  "id": "f4_terp_s5",
+  "prio": 112,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 5
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f9.pt', 'realft_net_f14.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp.py",
+    "14",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "f4_modos_s5",
+  "prio": 112.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f4_terp_s5"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 5,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_modos.py",
+    "14"
+   ],
+   [
+    "python",
+    "spt_modos.py",
+    "14"
+   ]
+  ]
+ },
+ {
+  "id": "f4_modos_s0",
+  "prio": 113.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_modos.py",
+    "9"
+   ],
+   [
+    "python",
+    "spt_modos.py",
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "f4_modos_s1",
+  "prio": 113.6,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_modos.py",
+    "10"
+   ],
+   [
+    "python",
+    "spt_modos.py",
+    "10"
+   ]
+  ]
+ },
+ {
+  "id": "f4_modos_s2",
+  "prio": 113.7,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "terpenos",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_modos.py",
+    "11"
+   ],
+   [
+    "python",
+    "spt_modos.py",
+    "11"
+   ]
+  ]
+ },
+ {
+  "id": "casos_orc_s0",
+  "prio": 0.4,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "50"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "50"
+   ],
+   [
+    "python",
+    "orc_modelo.py",
+    "50"
+   ]
+  ]
+ },
+ {
+  "id": "casos_orc_s1",
+  "prio": 0.41000000000000003,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "calib.py",
+    "51"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "51"
+   ],
+   [
+    "python",
+    "orc_modelo.py",
+    "51"
+   ]
+  ]
+ },
+ {
+  "id": "casos_orc_s2",
+  "prio": 0.42000000000000004,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 2
+  },
+  "pasos": [
+   [
+    "python",
+    "orc_modelo.py",
+    "52"
+   ]
+  ]
+ },
+ {
+  "id": "casos_orcb_s0",
+  "prio": 0.4,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "orc_modelo.py",
+    "50"
+   ]
+  ]
+ },
+ {
+  "id": "casos_orcb_s1",
+  "prio": 0.41000000000000003,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "casos_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "casos",
+   "FAMCSV": "casos_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R1123,R1130(E),R115,R1224YDZ,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R143a,R152A,R161,R218,R22,R227EA,R236EA,R236FA,R245fa,R32,R365MFC,R40,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_casos.pt",
+   "SEED": 1
+  },
+  "pasos": [
+   [
+    "python",
+    "orc_modelo.py",
+    "51"
+   ]
+  ]
+ },
+ {
+  "id": "m3_hal_s0",
+  "prio": 75,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_halogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 0,
+   "WPSALTO": 3
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f23.pt', 'realft_net_f70.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m3.py",
+    "70",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m3eval_hal_s0",
+  "prio": 75.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m3_hal_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12.py",
+    "70"
+   ]
+  ]
+ },
+ {
+  "id": "m3_hal_s1",
+  "prio": 76,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_halogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 1,
+   "WPSALTO": 3
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f23.pt', 'realft_net_f71.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m3.py",
+    "71",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m3eval_hal_s1",
+  "prio": 76.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m3_hal_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12.py",
+    "71"
+   ]
+  ]
+ },
+ {
+  "id": "m3_hal_s2",
+  "prio": 77,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_halogenados_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 2,
+   "WPSALTO": 3
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f23.pt', 'realft_net_f72.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m3.py",
+    "72",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m3eval_hal_s2",
+  "prio": 77.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m3_hal_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "halogenados",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12.py",
+    "72"
+   ]
+  ]
+ },
+ {
+  "id": "raizB_f6_alcoholes_s1",
+  "prio": 52.5,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "alcoholes",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f36.csv.gz','calib_tb_rcw_f36.csv.gz','spt_tb_36.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "36"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "36"
+   ]
+  ]
+ },
+ {
+  "id": "f6_eteres_s0b",
+  "prio": 71.1,
+  "hilos": 5,
+  "deps": [
+   "f6_eteres_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "41",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "41"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "41"
+   ]
+  ],
+  "ram_gb": 0.9
+ },
+ {
+  "id": "raizB_f6_eteres_s0",
+  "prio": 71.6,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "f6_eteres_s0b"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "eteres",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import os,shutil; os.makedirs('fase6_regla_vieja',exist_ok=True); [shutil.copy2(x,'fase6_regla_vieja/') for x in ('calib_tb_psat_f41.csv.gz','calib_tb_rcw_f41.csv.gz','spt_tb_41.csv.gz') if os.path.exists(x)]"
+   ],
+   [
+    "python",
+    "calib.py",
+    "41"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "41"
+   ]
+  ]
+ },
+ {
+  "id": "m4_preentreno",
+  "prio": 78,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [],
+  "env": {
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0_OUT": "realtest_net_m4.pt"
+  },
+  "pasos": [
+   [
+    "python",
+    "realtest_orc.py"
+   ]
+  ]
+ },
+ {
+  "id": "m4_realft",
+  "prio": 78.1,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_preentreno"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt"
+  },
+  "pasos": [
+   [
+    "python",
+    "realft5.py",
+    "90"
+   ]
+  ]
+ },
+ {
+  "id": "m4_prueba",
+  "prio": 78.2,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "WGAS": 3,
+   "WVAP": 5,
+   "RAIZ_LIQ": "mayor",
+   "M4_PRUEBA": "99"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f99.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "99",
+    "30"
+   ],
+   [
+    "python",
+    "calib_m12_m4.py",
+    "99"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "99"
+   ],
+   [
+    "python",
+    "analisis_m4.py"
+   ]
+  ]
+ },
+ {
+  "id": "m4c_s0",
+  "prio": 78.3,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "WGAS": 0,
+   "WVAP": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "90",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m4ceval_s0",
+  "prio": 78.9,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4c_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12_m4.py",
+    "90"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "90"
+   ]
+  ]
+ },
+ {
+  "id": "m4_s0",
+  "prio": 78.31,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "WGAS": 3,
+   "WVAP": 5
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f93.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "93",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m4eval_s0",
+  "prio": 78.91,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12_m4.py",
+    "93"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "93"
+   ]
+  ]
+ },
+ {
+  "id": "m4c_s1",
+  "prio": 78.32,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 1,
+   "WGAS": 0,
+   "WVAP": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f91.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "91",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m4ceval_s1",
+  "prio": 78.92,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4c_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12_m4.py",
+    "91"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "91"
+   ]
+  ]
+ },
+ {
+  "id": "m4_s1",
+  "prio": 78.33,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 1,
+   "WGAS": 3,
+   "WVAP": 5
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f94.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "94",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m4eval_s1",
+  "prio": 78.93,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12_m4.py",
+    "94"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "94"
+   ]
+  ]
+ },
+ {
+  "id": "m4c_s2",
+  "prio": 78.34,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 2,
+   "WGAS": 0,
+   "WVAP": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f92.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "92",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m4ceval_s2",
+  "prio": 78.94,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4c_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12_m4.py",
+    "92"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "92"
+   ]
+  ]
+ },
+ {
+  "id": "m4_s2",
+  "prio": 78.35,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 2,
+   "WGAS": 3,
+   "WVAP": 5
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f95.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "95",
+    "3000"
+   ]
+  ]
+ },
+ {
+  "id": "m4eval_s2",
+  "prio": 78.95,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "calib_m12_m4.py",
+    "95"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "95"
+   ]
+  ]
+ },
+ {
+  "id": "m4_pruebaB",
+  "prio": 78.21,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "WGAS": 3,
+   "WVAP": 5,
+   "RAIZ_LIQ": "mayor",
+   "M4_PRUEBA": "99"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f99.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "99",
+    "30"
+   ],
+   [
+    "python",
+    "calib_m12_m4.py",
+    "99"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "99"
+   ],
+   [
+    "python",
+    "analisis_m4.py"
+   ]
+  ]
+ },
+ {
+  "id": "m4_pruebaC",
+  "prio": 78.22,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_realft"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "WGAS": 3,
+   "WVAP": 5,
+   "RAIZ_LIQ": "mayor",
+   "M4_PRUEBA": "99"
+  },
+  "pasos": [
+   [
+    "python",
+    "-c",
+    "import shutil; shutil.copy('realft_net_f90.pt', 'realft_net_f99.pt')"
+   ],
+   [
+    "python",
+    "modeB_decomp_m4.py",
+    "99",
+    "30"
+   ],
+   [
+    "python",
+    "calib_m12_m4.py",
+    "99"
+   ],
+   [
+    "python",
+    "m4_eval_coolprop.py",
+    "99"
+   ],
+   [
+    "python",
+    "analisis_m4.py"
+   ]
+  ]
+ },
+ {
+  "id": "e5g_p1_s0b",
+  "prio": 81,
+  "hilos": 5,
+  "ram_gb": 0.9,
+  "deps": [
+   "e5g_realft_p1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "GRUPO14": 1,
+   "PARTE": 1,
+   "SEED": 0
+  },
+  "pasos": [
+   [
+    "python",
+    "modeB_decomp.py",
+    "61",
+    "3000"
+   ],
+   [
+    "python",
+    "calib.py",
+    "61"
+   ],
+   [
+    "python",
+    "spt_tb.py",
+    "61"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_prueba",
+  "prio": 78.25,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "WGAS": 3,
+   "WVAP": 5,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "99"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_f90",
+  "prio": 78.96,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4ceval_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "90"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_f91",
+  "prio": 78.961,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4ceval_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "91"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_f92",
+  "prio": 78.962,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4ceval_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "92"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_f93",
+  "prio": 78.963,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4eval_s0"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "93"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_f94",
+  "prio": 78.964,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4eval_s1"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 1,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "94"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_f95",
+  "prio": 78.965,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4eval_s2"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 2,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "95"
+   ]
+  ]
+ },
+ {
+  "id": "spt_f6_local",
+  "prio": 1,
+  "hilos": 2,
+  "ram_gb": 1.5,
+  "deps": [],
+  "env": {},
+  "pasos": [
+   [
+    "python",
+    "spt_pendiente/correr_spt.py"
+   ]
+  ]
+ },
+ {
+  "id": "m4bef_pruebaB",
+  "prio": 78.25,
+  "hilos": 4,
+  "ram_gb": 0.9,
+  "deps": [
+   "m4_pruebaC"
+  ],
+  "env": {
+   "TB": 1,
+   "WTB": 10,
+   "EMB": 1,
+   "PSAT": 1,
+   "ASSOC": 1,
+   "WPS": 25,
+   "TAG": "dec",
+   "SKIPDIAG": 1,
+   "FAM": "m4",
+   "FAMCSV": "m4_fluidos.csv",
+   "CP_EXCL": "1-Butene,Cyclopentane,Dichloroethane,DimethylEther,HFE143m,IsoButane,IsoButene,Isohexane,Isopentane,MM,Novec649,Propylene,R11,R1123,R1130(E),R1132a,R115,R1224YDZ,R123,R1233zd(E),R1234yf,R1234ze(E),R1234ze(Z),R124,R1243zf,R125,R1336mzz(E),R1336mzz(Z),R134a,R13I1,R141b,R142b,R143a,R152A,R161,R218,R22,R227EA,R23,R236EA,R236FA,R245ca,R245fa,R32,R365MFC,R40,R41,RC318,Toluene,cis-2-Butene,n-Butane,n-Hexane,n-Pentane,n-Perfluoropentane,n-Propane,trans-2-Butene",
+   "NET0": "realtest_net_m4.pt",
+   "SEED": 0,
+   "WGAS": 3,
+   "WVAP": 5,
+   "RAIZ_LIQ": "mayor"
+  },
+  "pasos": [
+   [
+    "python",
+    "m4_B_efectivo.py",
+    "99"
+   ]
+  ]
+ }
+]

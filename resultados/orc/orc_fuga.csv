@@ -1,0 +1,11 @@
+momento,fuente,fluidos_mismo_inchikey,fluidos_mismo_esqueleto
+antes (tuberia sin exclusion),CoolProp,30,30
+antes (tuberia sin exclusion),rho_cp_w,1,1
+antes (tuberia sin exclusion),psat,29,30
+antes (tuberia sin exclusion),Tb_Yaws,21,21
+antes (tuberia sin exclusion),pool_GNN,21,21
+"despues (FAM=orc, 14 caracteres, CP_EXCL)",CoolProp,0,0
+"despues (FAM=orc, 14 caracteres, CP_EXCL)",rho_cp_w,0,0
+"despues (FAM=orc, 14 caracteres, CP_EXCL)",psat,0,0
+"despues (FAM=orc, 14 caracteres, CP_EXCL)",Tb_Yaws,0,0
+"despues (FAM=orc, 14 caracteres, CP_EXCL)",pool_GNN,0,0

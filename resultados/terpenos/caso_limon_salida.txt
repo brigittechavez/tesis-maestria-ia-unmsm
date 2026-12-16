@@ -1,0 +1,42 @@
+         componente  inchikeys  con_datos_psat  n_psat   Tmin   Tmax  fuentes  ajuste_rms_pct
+           limoneno          3               3      95 238.20 450.00        5        0.906403
+        alfa-pineno          3               2      58 238.19 429.34        5        1.805949
+        beta-pineno          2               1      31 248.13 308.15        1        0.068213
+    gamma-terpineno          1               0       0    NaN    NaN        0             NaN
+            mirceno          1               1      34 287.70 444.70        1        1.576048
+             citral          1               1       9 371.60 473.60        1        1.907210
+           linalool          1               1      41 284.62 468.70        2        1.146601
+           geraniol          1               1      65 273.65 362.94        1        1.164169
+           p-cimeno          1               1       3 449.39 450.28        3             NaN
+     alfa-terpineol          1               0       0    NaN    NaN        0             NaN
+         citronelal          1               0       0    NaN    NaN        0             NaN
+acetato de linalilo          1               1       1 298.15 298.15        1             NaN
+ modo               par  T_C  alfa_modelo  alfa_spt  alfa_exp  err_modelo_pct  err_spt_pct
+   tb   limoneno/citral 50.0       10.827    11.860       NaN             NaN          NaN
+   tb   limoneno/citral 55.0       10.097    11.128       NaN             NaN          NaN
+   tb   limoneno/citral 60.0        9.438    10.465       NaN             NaN          NaN
+   tb   limoneno/citral 65.0        8.840     9.863       NaN             NaN          NaN
+   tb   limoneno/citral 70.0        8.297     9.316       NaN             NaN          NaN
+   tb   limoneno/citral 75.0        7.803     8.816       NaN             NaN          NaN
+   tb   limoneno/citral 80.0        7.352     8.360       NaN             NaN          NaN
+   tb limoneno/linalool 50.0        7.755     4.064     5.193          49.340       21.746
+   tb limoneno/linalool 55.0        7.033     3.797     4.803          46.426       20.943
+   tb limoneno/linalool 60.0        6.405     3.562     4.460          43.598       20.142
+   tb limoneno/linalool 65.0        5.857     3.354     4.159          40.849       19.344
+   tb limoneno/linalool 70.0        5.377     3.170     3.892          38.174       18.547
+   tb limoneno/linalool 75.0        4.955     3.006     3.655          35.569       17.754
+   tb limoneno/linalool 80.0        4.582     2.860     3.444          33.029       16.965
+psat1   limoneno/citral 50.0        8.422    15.997       NaN             NaN          NaN
+psat1   limoneno/citral 55.0        7.925    14.907       NaN             NaN          NaN
+psat1   limoneno/citral 60.0        7.472    13.926       NaN             NaN          NaN
+psat1   limoneno/citral 65.0        7.058    13.042       NaN             NaN          NaN
+psat1   limoneno/citral 70.0        6.679    12.242       NaN             NaN          NaN
+psat1   limoneno/citral 75.0        6.332    11.516       NaN             NaN          NaN
+psat1   limoneno/citral 80.0        6.013    10.856       NaN             NaN          NaN
+psat1 limoneno/linalool 50.0        5.137     5.234     5.193           1.076        0.790
+psat1 limoneno/linalool 55.0        4.708     4.862     4.803           1.983        1.233
+psat1 limoneno/linalool 60.0        4.330     4.535     4.460           2.919        1.683
+psat1 limoneno/linalool 65.0        3.997     4.248     4.159           3.886        2.142
+psat1 limoneno/linalool 70.0        3.702     3.993     3.892           4.881        2.608
+psat1 limoneno/linalool 75.0        3.439     3.767     3.655           5.904        3.080
+psat1 limoneno/linalool 80.0        3.205     3.566     3.444           6.952        3.556

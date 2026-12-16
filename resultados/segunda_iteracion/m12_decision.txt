@@ -1,0 +1,6 @@
+M1: descartada, empeora Cp o velocidad del sonido
+M2: descartada, empeora Cp o velocidad del sonido
+M3 +Tb: dhvap CRC 4.56% (signos +++), psat 6.22% (signos +-+) -> no cumple
+M3 M1: descartada, empeora Cp o velocidad del sonido
+M3 M2: dhvap CRC 3.85% (signos +-+), psat 3.64% (signos ---) -> no cumple
+ELEGIDA: +Tb (ninguna mejora pasó la validación)

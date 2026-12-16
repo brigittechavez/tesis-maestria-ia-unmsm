@@ -1,0 +1,26 @@
+                       propiedad  fluidos  grupos  modelo_ens    spt  gana_pct    dif  ic_lo  ic_hi  p_holm  biserial             dif_sem  cob_modelo  cob_spt lectura
+                Presión de vapor       30      27       3.792  2.634    25.926  1.601  0.435  3.865   0.015     0.635   +2.01;+2.88;+3.16      99.167    100.0  pierde
+       Densidad líquido saturado       30      27       3.324  1.637    22.222  1.358  0.806  2.245   0.001     0.794   +1.33;+3.20;+1.18      99.167    100.0  pierde
+         Densidad vapor saturado       30      27       9.680  6.132    29.630  4.013  1.599  7.808   0.028     0.582   +3.39;+6.53;+5.33      99.167    100.0  pierde
+   Densidad vapor sobrecalentado       30      27       7.212  0.744     0.000  6.468  6.053  8.412   0.000     1.000   +7.30;+9.42;+5.62     100.000    100.0  pierde
+             Cp líquido saturado       30      27       8.070  1.950     7.407  5.773  4.568  7.139   0.000     0.952  +10.88;+3.65;+4.46      99.167    100.0  pierde
+               Cp vapor saturado       30      27       6.152 10.959    74.074 -1.997 -5.629 -0.982   0.196    -0.407   -5.10;-3.11;-5.23      99.167    100.0  empate
+         Cp vapor sobrecalentado       30      27       4.914  4.897    51.852 -0.311 -1.304  1.915   1.000     0.069   +0.85;-0.56;-1.88     100.000    100.0  empate
+        Entalpía de vaporización       30      27      14.076  3.118     3.704  9.912  8.468 14.890   0.000     0.995 +11.08;+12.61;+8.77      99.167    100.0  pierde
+    Vel. sonido líquido saturado       30      27       7.511  6.537    51.852 -0.004 -3.061  3.382   1.000     0.058   +2.02;+6.27;+2.38      99.167    100.0  empate
+      Vel. sonido vapor saturado       30      27       4.882  2.269     7.407  3.216  2.326  4.523   0.000     0.947   +3.15;+5.79;+2.77      99.167    100.0  pierde
+Vel. sonido vapor sobrecalentado       30      27       4.143  0.554     0.000  3.631  3.063  5.065   0.000     1.000   +3.97;+5.58;+2.95     100.000    100.0  pierde
+ T_fuente                    metrica  fluidos  modelo_ens   spt  gana_pct   dif  ic_lo  ic_hi  p_holm             dif_sem lectura
+    120.0            Eficiencia (pp)       29       0.096 0.028    15.385 0.050  0.027  0.124   0.001   +0.21;+0.07;+0.12  pierde
+    120.0           Trabajo neto (%)       29       3.525 0.652     7.692 2.856  2.163  3.440   0.000   +3.75;+3.06;+2.33  pierde
+    120.0 Presión de evaporación (%)       29       5.961 3.372    38.462 1.323 -0.338  3.303   0.117   +1.76;+0.55;+3.39  empate
+    150.0            Eficiencia (pp)       29       0.203 0.110    34.615 0.063 -0.003  0.152   0.134   +0.33;+0.16;+0.08  empate
+    150.0           Trabajo neto (%)       29       5.462 1.614     7.692 3.683  2.353  5.501   0.001   +3.85;+2.93;+2.94  pierde
+    150.0 Presión de evaporación (%)       29       8.065 3.805    15.385 5.130  3.002  9.858   0.000   +3.23;+7.38;+4.66  pierde
+    180.0            Eficiencia (pp)       29       0.381 0.323    26.923 0.119  0.035  0.302   0.117   +0.07;+0.37;+0.02  empate
+    180.0           Trabajo neto (%)       29       5.122 3.566    34.615 1.385 -1.110  3.285   0.437   +2.72;+2.48;+1.90  empate
+    180.0 Presión de evaporación (%)       29      17.943 6.516    19.231 6.832  4.364 11.296   0.000 +11.54;+3.44;+14.80  pierde
+ T_fuente  fluidos  tau_ens   mejor_ens  top3_ens  tau_spt mejor_spt  top3_spt   tau_m0  mejor_m0  top3_m0   tau_m1    mejor_m1  top3_m1   tau_m2  mejor_m2  top3_m2  mejor_ref                    top3_ref
+    120.0       29 0.773399      R227EA         2 0.926108   R1234yf         3 0.665025 n-Propane        3 0.694581       R134a        1 0.758621    R227EA        2    R1234yf  R1234yf, R227EA, n-Propane
+    150.0       29 0.536946   IsoButane         0 0.881773    R227EA         1 0.640394    R227EA        0 0.448276   IsoButane        0 0.665025 IsoButane        0 R1234ze(E)   R1234ze(E), R152A, R236FA
+    180.0       29 0.788177 R1336mzz(Z)         1 0.768473 IsoButane         1 0.738916 IsoButane        1 0.655172 R1336mzz(Z)        0 0.729064 IsoButane        1  IsoButene IsoButene, 1-Butene, R236EA

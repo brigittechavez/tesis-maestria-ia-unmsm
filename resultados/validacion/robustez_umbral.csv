@@ -1,0 +1,9 @@
+regla,propiedad,moleculas_validacion,umbral_pct
+original,psat,84,18.049574036664882
+original,rho,134,34.9068732018467
+original,cp,60,9.355101771445389
+original,w,69,21.07868470153949
+corregida,psat,84,18.049488374213595
+corregida,rho,134,3.7978275228930634
+corregida,cp,60,7.463377399523337
+corregida,w,69,9.5795679027075

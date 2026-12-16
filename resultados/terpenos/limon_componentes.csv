@@ -1,0 +1,13 @@
+componente,inchikeys,con_datos_psat,n_psat,Tmin,Tmax,fuentes,ajuste_rms_pct
+limoneno,3,3,95,238.2,450.0,5,0.9064030079948959
+alfa-pineno,3,2,58,238.19,429.34,5,1.8059488116441738
+beta-pineno,2,1,31,248.13,308.15,1,0.0682128940708676
+gamma-terpineno,1,0,0,,,0,
+mirceno,1,1,34,287.7,444.7,1,1.5760477067429632
+citral,1,1,9,371.6,473.6,1,1.9072098390890115
+linalool,1,1,41,284.62,468.7,2,1.1466009679820806
+geraniol,1,1,65,273.65,362.94,1,1.1641688926997866
+p-cimeno,1,1,3,449.39,450.28,3,
+alfa-terpineol,1,0,0,,,0,
+citronelal,1,0,0,,,0,
+acetato de linalilo,1,1,1,298.15,298.15,1,

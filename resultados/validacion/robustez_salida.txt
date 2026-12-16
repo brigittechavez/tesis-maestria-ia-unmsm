@@ -1,0 +1,98 @@
+===== Regla de raiz original =====
+1. Tabla familia x propiedad (ensamble, media de semillas, SPT + Tb, lectura de la Fase 6)
+          familia propiedad  moleculas  modelo_ensamble  modelo_media_sem  spt_tb                 lectura
+    HC_alifaticos      psat         14             1.79              1.74    1.22                  empate
+    HC_alifaticos       rho         54             2.01              2.14    2.21                  empate
+    HC_alifaticos        cp          6             4.40              4.10    2.92 solo descriptivo (n<10)
+    HC_alifaticos         w         35             7.66              8.17   17.78                    gana
+      halogenados      psat         58             3.71              4.77    5.71                  empate
+      halogenados       rho        111             4.20              4.56    2.86                  pierde
+      halogenados        cp         58             6.30              6.44    4.43                  empate
+      halogenados         w         54             3.94              4.28   12.27                    gana
+    HC_aromaticos      psat         12             2.20              3.12    4.20                  empate
+    HC_aromaticos       rho         27             1.84              1.61    1.98                  empate
+    HC_aromaticos        cp         12             2.86              3.39    3.06                  empate
+    HC_aromaticos         w         14             2.98              2.95   15.31                    gana
+     nitrogenados      psat         91            10.44             10.21    8.01                  empate
+     nitrogenados       rho        121             4.54              5.08    3.89                  empate
+     nitrogenados        cp         52             5.48              6.03   10.98                    gana
+     nitrogenados         w         63             5.25              5.67   10.83                    gana
+          esteres      psat         72             7.66              8.24    7.61                  empate
+          esteres       rho        112             3.07              2.54    1.94                  pierde
+          esteres        cp         28             5.22              6.17    2.65                  empate
+          esteres         w         51             6.89              7.46   13.37                    gana
+        alcoholes      psat         70             8.90              9.31    4.99                  pierde
+        alcoholes       rho         85             2.68              3.41    2.03                  empate
+        alcoholes        cp         85             6.89              7.98    7.47                  empate
+        alcoholes         w         63             4.69              5.25    8.49                  empate
+cetonas_aldehidos      psat         29             2.51              2.16    1.54                  empate
+cetonas_aldehidos       rho         44             2.02              2.50    2.34                  empate
+cetonas_aldehidos        cp          5             2.30              5.20    4.78 solo descriptivo (n<10)
+cetonas_aldehidos         w         16             5.51              5.35    8.46                  empate
+           eteres      psat         24             2.58              2.79    1.99                  empate
+           eteres       rho         41             1.96              2.15    1.52                  empate
+           eteres        cp         14             3.90              4.38    3.60                  empate
+           eteres         w         20             7.70              6.57   12.89                  empate
+         terpenos      psat         17             9.30              7.04    8.76                  empate
+         terpenos       rho         17             1.75              2.35    2.06                  empate
+         terpenos        cp         11             6.25              6.97    3.66                  empate
+         terpenos         w          4             6.91              6.93   17.66 solo descriptivo (n<10)
+2. Spearman entre dispersion y error del ensamble (todas las familias y terpenos, una fila por molecula y familia)
+  psat  n =  370  rho = +0.651  p = 4.6e-46
+  rho   n =  612  rho = +0.446  p = 3.1e-31
+  cp    n =  271  rho = +0.167  p = 0.0058
+  w     n =  320  rho = +0.460  p = 3.5e-18
+3. Dominio de aplicabilidad (umbral = percentil 90 de la dispersion en la validacion)
+  psat  umbral 18.05 % (validacion 84 moleculas) | rechazadas 34 de 370 (9.2 %) | error mediano aceptadas 5.51 % [4.27; 6.64] p90 31.4 | rechazadas 36.01 % [20.85; 87.78] p90 953.0
+  rho   umbral 34.91 % (validacion 134 moleculas) | rechazadas 61 de 612 (10.0 %) | error mediano aceptadas 2.68 % [2.44; 3.05] p90 9.7 | rechazadas 20.23 % [19.65; 21.40] p90 36.6 | carvona (l y d agrupadas) (terpenos) RECHAZADA (disp 48.71 %, error 35.8 %); citral (terpenos) RECHAZADA (disp 48.78 %, error 32.7 %)
+  cp    umbral 9.36 % (validacion 60 moleculas) | rechazadas 16 de 271 (5.9 %) | error mediano aceptadas 5.58 % [5.06; 6.28] p90 13.7 | rechazadas 25.44 % [4.85; 34.14] p90 39.8 | carvona (l y d agrupadas) (terpenos) aceptada (disp 7.23 %, error 4.8 %)
+  w     umbral 21.08 % (validacion 69 moleculas) | rechazadas 25 de 320 (7.8 %) | error mediano aceptadas 5.06 % [4.32; 5.61] p90 11.9 | rechazadas 22.72 % [19.61; 29.73] p90 45.0
+===== Regla de raiz corregida =====
+1. Tabla familia x propiedad (ensamble, media de semillas, SPT + Tb, lectura de la Fase 6)
+          familia propiedad  moleculas  modelo_ensamble  modelo_media_sem  spt_tb                 lectura
+    HC_alifaticos      psat         14             1.79              1.74    1.22                  empate
+    HC_alifaticos       rho         54             1.64              1.98    2.21                  empate
+    HC_alifaticos        cp          6             4.04              3.90    2.92 solo descriptivo (n<10)
+    HC_alifaticos         w         35             6.41              7.36   17.78                    gana
+      halogenados      psat         58             3.71              4.77    5.71                  empate
+      halogenados       rho        111             4.07              4.50    2.86                  empate
+      halogenados        cp         58             6.45              6.38    4.43                  empate
+      halogenados         w         54             3.94              4.17   12.27                    gana
+    HC_aromaticos      psat         12             2.20              3.12    4.20                  empate
+    HC_aromaticos       rho         27             1.28              1.60    1.98                  empate
+    HC_aromaticos        cp         12             2.86              3.61    3.06                  empate
+    HC_aromaticos         w         14             2.98              2.95   15.31                    gana
+     nitrogenados      psat         91            10.44             10.21    8.01                  empate
+     nitrogenados       rho        121             4.40              4.94    3.89                  empate
+     nitrogenados        cp         52             5.48              6.19   10.98                    gana
+     nitrogenados         w         63             5.25              5.58   10.83                    gana
+          esteres      psat         72             7.66              8.24    7.61                  empate
+          esteres       rho        112             2.21              2.20    1.94                  empate
+          esteres        cp         28             4.43              5.45    2.65                  empate
+          esteres         w         51             6.54              7.21   13.37                    gana
+        alcoholes      psat         70             8.90              9.31    4.99                  pierde
+        alcoholes       rho         85             2.62              3.32    2.03                  empate
+        alcoholes        cp         85             6.89              7.89    7.47                  empate
+        alcoholes         w         63             4.58              5.13    8.49                    gana
+cetonas_aldehidos      psat         29             2.51              2.16    1.54                  empate
+cetonas_aldehidos       rho         44             1.98              2.40    2.34                  empate
+cetonas_aldehidos        cp          5             2.30              3.93    4.78 solo descriptivo (n<10)
+cetonas_aldehidos         w         16             4.77              4.78    8.46                  empate
+           eteres      psat         24             2.58              2.79    1.99                  empate
+           eteres       rho         41             1.55              1.84    1.52                  empate
+           eteres        cp         14             4.53              4.73    3.60                  empate
+           eteres         w         20             6.27              6.36   12.89                    gana
+         terpenos      psat         17             9.28              7.04    8.76                  empate
+         terpenos       rho         17             1.67              1.96    2.06                  empate
+         terpenos        cp         11             6.87              6.87    3.66                  empate
+         terpenos         w          4             6.91              6.93   17.66 solo descriptivo (n<10)
+2. Spearman entre dispersion y error del ensamble (todas las familias y terpenos, una fila por molecula y familia)
+  psat  n =  387  rho = +0.651  p = 4.9e-48
+  rho   n =  612  rho = +0.237  p = 2.8e-09
+  cp    n =  271  rho = +0.073  p = 0.23
+  w     n =  320  rho = +0.282  p = 2.9e-07
+3. Dominio de aplicabilidad (umbral = percentil 90 de la dispersion en la validacion)
+  psat  umbral 18.05 % (validacion 84 moleculas) | rechazadas 37 de 387 (9.6 %) | error mediano aceptadas 5.51 % [4.30; 6.64] p90 31.2 | rechazadas 30.57 % [20.46; 69.13] p90 770.4 | citral (terpenos) RECHAZADA (disp 31.74 %, error 23.6 %)
+  rho   umbral 3.80 % (validacion 134 moleculas) | rechazadas 79 de 612 (12.9 %) | error mediano aceptadas 2.44 % [2.23; 2.66] p90 7.7 | rechazadas 3.93 % [3.09; 4.68] p90 14.6 | carvona (l y d agrupadas) (terpenos) aceptada (disp 0.66 %, error 0.1 %); citral (terpenos) RECHAZADA (disp 4.42 %, error 3.0 %)
+  cp    umbral 7.46 % (validacion 60 moleculas) | rechazadas 26 de 271 (9.6 %) | error mediano aceptadas 5.52 % [5.00; 6.24] p90 13.4 | rechazadas 8.94 % [3.96; 19.42] p90 32.1 | carvona (l y d agrupadas) (terpenos) aceptada (disp 1.76 %, error 8.5 %)
+  w     umbral 9.58 % (validacion 69 moleculas) | rechazadas 19 de 320 (5.9 %) | error mediano aceptadas 5.22 % [4.50; 5.64] p90 11.6 | rechazadas 8.21 % [6.55; 10.57] p90 20.4

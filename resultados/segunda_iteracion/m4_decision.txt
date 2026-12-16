@@ -1,0 +1,4 @@
+1. Guardas (Cp y velocidad del sonido): ninguna empeora
+2. Principal, densidad del vapor saturado (CoolProp): control 4.03 %, M4 3.58 %, signos +--, p 0.365 -> no mejora
+3. Sin empeorar (mayor en el ensamble y +++): ninguna empeora
+DECISION: M4 NO PASA la regla; se mantiene la configuracion sin M4

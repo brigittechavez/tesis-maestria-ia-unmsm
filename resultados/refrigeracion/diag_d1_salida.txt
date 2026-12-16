@@ -1,0 +1,87 @@
+D1. Atribución del error del ciclo de refrigeración V1 (mediana entre grupos de fluidos)
+
+--- modelo ensamble, COP. error_pct = error mediano si ese término fuera exacto; sesgo = mediana de (modelo/ref - 1) del término
+                         error_pct        sesgo_mediano_pct       
+T_evap_C                     -10.0   5.0              -10.0   5.0 
+termino                                                           
+error total                   3.76   2.56               NaN    NaN
+calor q (todo)                9.16  10.43            -11.31 -11.44
+entalpía de vaporización      7.09   9.00             -9.49 -10.86
+entalpía del líquido          2.34   1.97             -2.52  -1.24
+trabajo de compresión w      11.31  11.44             -8.39  -9.45 
+
+--- modelo ensamble, VCC. error_pct = error mediano si ese término fuera exacto; sesgo = mediana de (modelo/ref - 1) del término
+                           error_pct        sesgo_mediano_pct       
+T_evap_C                       -10.0   5.0              -10.0   5.0 
+termino                                                             
+error total                     7.03   7.56               NaN    NaN
+densidad del vapor (todo)      11.31  11.44              5.02   5.19
+presión de vapor                7.79   6.37             -0.04  -0.76
+no idealidad del vapor (Z)      4.42   4.82             -4.52  -5.74
+calor q (todo)                  5.40   6.10            -11.31 -11.44
+entalpía de vaporización        5.24   5.42             -9.49 -10.86
+entalpía del líquido            5.93   7.35             -2.52  -1.24 
+
+--- SPT + Tb, COP. error_pct = error mediano si ese término fuera exacto; sesgo = mediana de (modelo/ref - 1) del término
+                         error_pct       sesgo_mediano_pct      
+T_evap_C                     -10.0  5.0              -10.0  5.0 
+termino                                                         
+error total                   0.50  0.49               NaN   NaN
+calor q (todo)                1.19  1.32              0.73  1.09
+entalpía de vaporización      1.74  1.77              0.46  1.11
+entalpía del líquido          0.62  0.52              1.13  0.68
+trabajo de compresión w       1.57  1.82              0.26  0.87 
+
+--- SPT + Tb, VCC. error_pct = error mediano si ese término fuera exacto; sesgo = mediana de (modelo/ref - 1) del término
+                           error_pct       sesgo_mediano_pct      
+T_evap_C                       -10.0  5.0              -10.0  5.0 
+termino                                                           
+error total                     1.55  1.93               NaN   NaN
+densidad del vapor (todo)       1.57  1.82             -1.50 -2.05
+presión de vapor                1.31  0.83             -0.13 -0.70
+no idealidad del vapor (Z)      2.50  3.52              1.06  1.44
+calor q (todo)                  2.14  2.24              0.73  1.09
+entalpía de vaporización        1.96  2.76              0.46  1.11
+entalpía del líquido            2.21  2.41              1.13  0.68 
+
+--- por semilla (error total y error si la entalpía de vaporización fuera exacta / si la presión de vapor fuera exacta)
+ecuacion                        modelo ensamble        modelo semilla 0        modelo semilla 1        modelo semilla 2       
+T_evap_C                                  -10.0   5.0             -10.0   5.0             -10.0   5.0             -10.0   5.0 
+salida termino                                                                                                                
+COP    entalpía de vaporización            7.09   9.00             5.85   8.34             8.86   9.34             7.74   9.73
+       error total                         3.76   2.56             4.95   3.55             2.74   2.14             3.57   2.50
+       trabajo de compresión w            11.31  11.44            12.52  13.57            10.55  11.44            10.60  10.61
+VCC    entalpía de vaporización            5.24   5.42             5.09   4.09             7.55   7.20             4.78   4.44
+       error total                         7.03   7.56             7.93   9.70             4.71   5.46             6.48   8.48
+       presión de vapor                    7.79   6.37             9.08   8.21             6.08   4.97             8.47   6.86
+
+--- Cp de gas ideal de la tubería frente a la de la referencia, error relativo (%) por temperatura (mediana, |mediana|, máximo |error|)
+        mediana  abs_mediana  max_abs   n
+T_K                                      
+263.15    -0.01         0.04    13.41  34
+278.15    -0.01         0.01    12.45  34
+313.15    -0.02         0.03    10.00  34
+353.15    -0.01         0.01     7.01  34
+     fluido    T_K  e_pct
+R1336mzz(E) 263.15 -13.41
+ R1233zd(E) 263.15   4.05
+   R1224YDZ 353.15  -1.77
+   R1130(E) 353.15  -1.64
+      R1123 263.15   0.77
+    R1243zf 263.15   0.54
+
+--- D1b. Sesgo mediano entre grupos, (modelo/ref - 1) en %. dhvap ~ pendiente de ln Psat frente a -1/T por dZ (Clausius-Clapeyron),
+    promedio de -10 y 5 C; w_por_razon_P = cambio del trabajo isentrópico de gas ideal solo por la razón de presiones de cada ecuación
+                                    0         1
+ecuacion              modelo ensamble  SPT + Tb
+grupos                             32        32
+dhvap_sesgo                     -7.04      0.61
+pendiente_psat_sesgo            -1.83      -1.2
+dZ_sesgo                        -5.07       1.3
+Psat_m10_sesgo                  -0.04     -0.37
+Psat_40_sesgo                   -4.63     -2.52
+w_por_razon_P_m10               -3.27      -1.3
+w_por_razon_P_5                 -3.31     -1.28
+dhvap_abs                        7.04      1.09
+pendiente_abs                    2.92      2.04
+dZ_abs                           5.07       1.3
